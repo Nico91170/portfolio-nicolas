@@ -50,7 +50,7 @@ test('toggles theme class on body', async () => {
 test('opens and closes project modal from project card', async () => {
   render(<App />);
 
-  const projectTitle = screen.getByRole('heading', { name: /Projet 1: Mon Portfolio/i });
+  const projectTitle = screen.getByRole('heading', { name: /Projet \d+: Mon Portfolio/i });
   fireEvent.click(projectTitle);
 
   expect(screen.getByRole('dialog')).toBeTruthy();

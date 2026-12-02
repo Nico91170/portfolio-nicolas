@@ -62,7 +62,7 @@ portfolio-nicolas/
 - **API Serverless** : Node.js Vercel Function (`/api/contact.ts`, `/api/health.ts`)
 - **Services d'envoi** : Resend (API v1, Recommandé) / Formspree / Webhook Discord
 - **Sécurité** : Rate limiting IP in-memory, honeypot anti-bot, time-trap defense, assainissement anti-XSS, CORS strict, headers anti-cache
-- **Tests** : Vitest & Testing Library (92 tests unitaires, d'intégration et de sécurité)
+- **Tests** : Vitest & Testing Library (93 tests unitaires, d'intégration et de sécurité)
 - **Déploiement** : Vercel (avec CI/CD et headers de sécurité HTTP stricts)
 - **Internationalisation & Accessibilité** : Support bilingue FR/EN instantané, respect WCAG / a11y, navigation au clavier et Command Palette (`Ctrl+K`)
 
@@ -72,7 +72,7 @@ portfolio-nicolas/
 
 - `npm run dev` : Lance le serveur de développement local (`localhost:5173`)
 - `npm run build` : Build de production ultra-optimisé avec code splitting (`dist/`)
-- `npm run test` : Lance la suite complète de 92 tests Vitest
+- `npm run test` : Lance la suite complète de 93 tests Vitest
 - `npm run test:watch` : Lance les tests en mode interactif
 - `npm run test:coverage` : Génère le rapport de couverture de code
 - `npm run preview` : Prévisualisation locale du bundle de production
@@ -115,7 +115,7 @@ Le backend repose sur des fonctions Serverless Vercel sécurisées :
 - **Background.tsx** : Fond animé avec particules interactives, lueur framboise et snippets C++.
 - **ScrollProgressBar.tsx** : Barre de progression de lecture responsive en haut d'écran.
 - **BackToTop.tsx** : Bouton de retour en haut animé avec indicateur de position.
-- **ProjectsSection.tsx** : Filtrage dynamique par catégorie (*Tous*, *Web Full-Stack*, *Back-End & API*, *Mobile & Jeux*).
+- **ProjectsSection.tsx** : Filtrage dynamique par catégorie (*Tous*, *Web Full-Stack*, *Back-End & API*, *Mobile & Jeux*). Le projet le plus récent (id le plus élevé dans `portfolioData.ts`) est toujours affiché en premier, et la numérotation « Projet N » est calculée automatiquement : pour ajouter un projet, lui donner l'id suivant avec un titre sans numéro.
 - **ProjectCard / ProjectModal** : Cartes 3D tilt, spotlight curseur framboise, modale complète avec carrousel médias.
 - **CertificationCard / CertificationModal** : Cartes certifications interactives avec visualisation directe.
 - **ContactSection.tsx** : Formulaire recruteur optimisé, badges de réactivité (*Réponse sous 24h*), puces de motifs de contact rapides, téléchargement vCard 1-clic.

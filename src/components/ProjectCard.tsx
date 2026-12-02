@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import LiveSiteButton from './LiveSiteButton';
 
 interface ProjectCardProps {
   title: string;
@@ -140,7 +141,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </span>
           ))}
         </div>
-        <div className="flex justify-between items-center mt-auto pt-4 border-t border-[#b2bec3]/20">
+        <div className="flex flex-wrap justify-between items-center gap-3 mt-auto pt-4 border-t border-[#b2bec3]/20">
           {codeLink && codeLink !== '#' ? (
             <a href={codeLink} className="flex items-center text-[#e84393] hover:text-[#fd79a8] transition-colors duration-300 group/link font-semibold" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
               <span className="mr-2 group-hover/link:animate-pulse">Code</span>
@@ -152,12 +153,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <span className="text-xs text-[#b2bec3]/60 italic">{isEn ? 'Source code on request' : 'Code source sur demande'}</span>
           )}
           {demoLink && demoLink !== '#' && (
-            <a href={demoLink} className="flex items-center text-[#fd79a8] hover:text-white transition-colors duration-300 group/link font-semibold" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-              <span className="mr-2 group-hover/link:animate-pulse">{isEn ? 'Demo' : 'Démo'}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#fd79a8] group-hover/link:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l4 4m0 0l4-4m-4 4V3a1 1 0 00-1-1h-2a1 1 0 00-1 1v1h-7v7l4-4m0 0l4 4m-4-4L10 4m4 16h6M4 4h6V3a1 1 0 011-1h2a1 1 0 011 1v1h6" />
-              </svg>
-            </a>
+            <LiveSiteButton
+              href={demoLink}
+              label={isEn ? 'Visit site' : 'Voir le site'}
+              newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
+              onClick={(e) => e.stopPropagation()}
+            />
           )}
         </div>
       </div>

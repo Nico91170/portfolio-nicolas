@@ -8,6 +8,9 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/setupTests.ts'],
+    // Les tests qui rendent toute l'application prennent ~1 s seuls, mais peuvent dépasser
+    // les 5 s par défaut quand toute la suite tourne en parallèle (machine ou CI chargée).
+    testTimeout: 15000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],

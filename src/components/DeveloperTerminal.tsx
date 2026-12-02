@@ -104,7 +104,7 @@ const DeveloperTerminal: React.FC<DeveloperTerminalProps> = ({
             '  lang [fr|en]- ' + (isEn ? 'Switch language (FR ↔ EN)' : 'Basculer la langue (FR ↔ EN)'),
             '  about       - ' + (isEn ? 'Profile and apprenticeship search' : 'Profil et recherche d\'alternance'),
             '  skills      - ' + (isEn ? 'Tech stack & proficiencies' : 'Stack technique & technologies maîtrisées'),
-            '  projects    - ' + (isEn ? 'List of 4 projects with details' : 'Liste des 4 projets avec détails'),
+            '  projects    - ' + (isEn ? `List of ${projects.length} projects with details` : `Liste des ${projects.length} projets avec détails`),
             '  experiences - ' + (isEn ? 'Professional track record' : 'Historique professionnel en entreprise'),
             '  education   - ' + (isEn ? 'Academic background and degrees' : 'Formations académiques et diplômes'),
             '  certif      - ' + (isEn ? 'Certifications and credentials' : 'Certifications et attestations officielles'),

@@ -3,13 +3,15 @@ import React from 'react';
 import { test, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import ProjectsSection from './ProjectsSection';
-import { projectsData } from '../../data/portfolioData';
+import { getProjectsData } from '../../data/portfolioData';
+
+const projects = getProjectsData('fr');
 
 test('renders all project categories and filters projects on click', () => {
   const onProjectClick = vi.fn();
   render(
     <ProjectsSection
-      projects={projectsData}
+      projects={projects}
       onProjectClick={onProjectClick}
     />
   );
@@ -21,18 +23,35 @@ test('renders all project categories and filters projects on click', () => {
   expect(screen.getByRole('tab', { name: /Mobile & Jeux/i })).toBeTruthy();
 
   // Initialement, tous les projets sont visibles
-  expect(screen.getByText(/Projet 1: Mon Portfolio/i)).toBeTruthy();
-  expect(screen.getByText(/Projet 4: Jeu mobile Unity/i)).toBeTruthy();
+  expect(screen.getByText(/Mon Portfolio/i)).toBeTruthy();
+  expect(screen.getByText(/Jeu mobile Unity/i)).toBeTruthy();
+  expect(screen.getByText(/Site vitrine HA Service Nettoyage/i)).toBeTruthy();
+
+  // Le site vitrine client apparaît dans le filtre Web Full-Stack
+  fireEvent.click(screen.getByRole('tab', { name: /Web Full-Stack/i }));
+  expect(screen.getByText(/Site vitrine HA Service Nettoyage/i)).toBeTruthy();
+  expect(screen.queryByText(/Jeu mobile Unity/i)).toBeNull();
 
   // Filtrer par Mobile & Jeux
   const mobileTab = screen.getByRole('tab', { name: /Mobile & Jeux/i });
   fireEvent.click(mobileTab);
 
-  expect(screen.getByText(/Projet 4: Jeu mobile Unity/i)).toBeTruthy();
-  expect(screen.queryByText(/Projet 1: Mon Portfolio/i)).toBeNull();
+  expect(screen.getByText(/Jeu mobile Unity/i)).toBeTruthy();
+  expect(screen.queryByText(/Mon Portfolio/i)).toBeNull();
 
   // Revenir à Tous
   const allTab = screen.getByRole('tab', { name: /Tous/i });
   fireEvent.click(allTab);
-  expect(screen.getByText(/Projet 1: Mon Portfolio/i)).toBeTruthy();
+  expect(screen.getByText(/Mon Portfolio/i)).toBeTruthy();
+});
+
+test('displays the most recently added project first, numbered "Projet 1"', () => {
+  render(<ProjectsSection projects={projects} onProjectClick={vi.fn()} />);
+
+  const newestId = Math.max(...projects.map((p) => p.id));
+  const cardTitles = screen.getAllByRole('heading', { level: 3 });
+
+  expect(projects[0].id).toBe(newestId);
+  expect(cardTitles[0].textContent).toBe(projects[0].title);
+  expect(cardTitles[0].textContent).toMatch(/^Projet 1: /);
 });

@@ -41,7 +41,7 @@ test('renders modal content when open', () => {
 
   // Links - use getAttribute to avoid matcher availability issues
   const codeLink = screen.getByRole('link', { name: /Voir le code/i }) as HTMLAnchorElement;
-  const demoLink = screen.getByRole('link', { name: /Voir la démo/i }) as HTMLAnchorElement;
+  const demoLink = screen.getByRole('link', { name: /Voir le site en ligne/i }) as HTMLAnchorElement;
   expect(codeLink.getAttribute('href')).toBe(sampleProject.codeLink);
   expect(demoLink.getAttribute('href')).toBe(sampleProject.demoLink);
 

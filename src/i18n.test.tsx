@@ -128,8 +128,8 @@ describe('i18n Translations & LanguageContext', () => {
     expect(screen.getAllByText(/"Full-Stack Developer Apprentice"/i).length).toBeGreaterThan(0);
 
     // Verify projects in English
-    expect(screen.getByText('Project 1: Portfolio & PWA')).toBeInTheDocument();
-    expect(screen.getByText('Project 2: E-Commerce Platform')).toBeInTheDocument();
+    expect(screen.getByText(/^Project \d+: Portfolio & PWA$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Project \d+: E-Commerce Platform$/)).toBeInTheDocument();
 
     // Switch back to French
     const switchBackButtons = screen.getAllByRole('button', { name: /Passer en Français|Switch to French/i });
@@ -148,8 +148,13 @@ describe('i18n Translations & LanguageContext', () => {
     const frProjects = getProjectsData('fr');
     const enProjects = getProjectsData('en');
     expect(enProjects.length).toBe(frProjects.length);
-    expect(enProjects[0].title).toBe('Project 1: Portfolio & PWA');
-    expect(frProjects[0].title).toBe('Projet 1: Mon Portfolio');
+    // Même ordre dans les deux langues : du plus récent (id le plus élevé) au plus ancien
+    expect(enProjects.map((p) => p.id)).toEqual(frProjects.map((p) => p.id));
+    frProjects.forEach((p, i) => {
+      if (i > 0) expect(frProjects[i - 1].id).toBeGreaterThan(p.id);
+      expect(p.title.startsWith(`Projet ${i + 1}: `)).toBe(true);
+      expect(enProjects[i].title.startsWith(`Project ${i + 1}: `)).toBe(true);
+    });
 
     const frExp = getExperiencesData('fr');
     const enExp = getExperiencesData('en');

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Modal from 'react-modal';
 import { useLanguage } from '../context/LanguageContext';
+import LiveSiteButton from './LiveSiteButton';
 
 interface ProjectModalProps {
     isOpen: boolean;
@@ -28,6 +29,16 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project })
         { url: project.mediaUrl, type: project.mediaType },
         ...(project.additionalMedia || [])
     ];
+
+    const hasDemo = Boolean(project.demoLink && project.demoLink !== '#');
+    const demoHost = (() => {
+        if (!hasDemo) return null;
+        try {
+            return new URL(project.demoLink as string).hostname;
+        } catch {
+            return null;
+        }
+    })();
 
     const nextMedia = () => {
         setCurrentMediaIndex((prev) => (prev + 1) % allMedia.length);
@@ -103,6 +114,21 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project })
                         )}
                     </div>
 
+                    {/* Lien vers le site en ligne, visible dès l'ouverture */}
+                    {hasDemo && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 -mt-2 mb-8">
+                            <LiveSiteButton
+                                href={project.demoLink as string}
+                                size="lg"
+                                label={isEn ? 'Visit the live site' : 'Voir le site en ligne'}
+                                newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
+                            />
+                            {demoHost && (
+                                <span className="text-sm text-[#b2bec3] font-mono">{demoHost}</span>
+                            )}
+                        </div>
+                    )}
+
                     {/* Description */}
                     <div className="mb-8">
                         <h3 className="text-xl font-semibold text-white mb-4">{isEn ? 'Description' : 'Description'}</h3>
@@ -174,19 +200,6 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project })
                             </a>
                         ) : (
                             <span className="text-sm text-[#b2bec3]/60 italic">{isEn ? 'Source code on request' : 'Code disponible sur demande'}</span>
-                        )}
-                        {project.demoLink && project.demoLink !== '#' && (
-                            <a
-                                href={project.demoLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center text-[#fd79a8] hover:text-white font-semibold transition-colors duration-300"
-                            >
-                                <span className="mr-2">{isEn ? 'Live Demo' : 'Voir la démo'}</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l4 4m0 0l4-4m-4 4V3a1 1 0 00-1-1h-2a1 1 0 00-1 1v1h-7v7l4-4m0 0l4 4m-4-4L10 4m4 16h6M4 4h6V3a1 1 0 011-1h2a1 1 0 011 1v1h6" />
-                                </svg>
-                            </a>
                         )}
                     </div>
                 </div>

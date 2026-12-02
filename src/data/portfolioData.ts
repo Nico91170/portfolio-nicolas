@@ -4,13 +4,16 @@ export const contactEmail = 'nicolas.piresdejesus91170@gmail.com';
 export const availabilityStatus = "À l'écoute d'opportunités en alternance";
 export const cvUrl = '/cv.pdf';
 
+// Ajout d'un projet : lui donner l'id suivant (le plus élevé) dans projectsData ET projectsDataEn,
+// avec un titre sans numéro. getProjectsData() affiche le plus récent en premier et ajoute
+// automatiquement « Projet N: » / « Project N: » selon la position.
 export const projectsData: Project[] = [
   {
     id: 1,
-    title: "Projet 1: Mon Portfolio",
+    title: "Mon Portfolio",
     category: 'web',
     statusBadge: "En Ligne • PWA",
-    metrics: ['92 Tests Automatisés', 'Backend Serverless', 'Core Web Vitals 99+'],
+    metrics: ['93 Tests Automatisés', 'Backend Serverless', 'Core Web Vitals 99+'],
     description: "Développement d'un portfolio web moderne, ultra-rapide et sécurisé avec React 19, TypeScript et Tailwind CSS. Intégration d'un backend serverless Node.js avec rate limiting, honeypot anti-bot, micro-animations, thème dynamique et support PWA.",
     mediaUrl: "/projects/portfolio-preview.svg",
     mediaType: 'image',
@@ -57,7 +60,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 2,
-    title: "Projet 2: Application E-commerce",
+    title: "Application E-commerce",
     category: 'web',
     statusBadge: "Architecture MERN",
     metrics: ['Auth JWT Sécurisée', 'Panier Temps Réel', 'API REST Modulaire'],
@@ -107,7 +110,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 3,
-    title: "Projet 3: API de Gestion de Tâches",
+    title: "API de Gestion de Tâches",
     category: 'api',
     statusBadge: "Micro-Services & Docker",
     metrics: ['Documentation OpenAPI', 'ORM PostgreSQL', 'Dockerisé'],
@@ -157,7 +160,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 4,
-    title: "Projet 4: Jeu mobile Unity",
+    title: "Jeu mobile Unity",
     category: 'mobile',
     statusBadge: "3D Temps Réel • 60 FPS",
     metrics: ['Shaders Mobiles', 'Object Pooling C#', 'Input Tactile Réactif'],
@@ -201,6 +204,60 @@ export const projectsData: Project[] = [
         url: "/projects/unity-preview.svg",
         type: 'image',
         caption: "Modélisation 3D sous Blender et shaders mobiles Unity"
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Site vitrine HA Service Nettoyage",
+    category: 'web',
+    statusBadge: "Client réel • En ligne",
+    metrics: ['58 Tests Automatisés', 'Formulaire Anti-Spam Sécurisé', 'Responsive 320 → 1920 px'],
+    description: "Site vitrine réalisé pour une entreprise de nettoyage de Corbeil-Essonnes (91) avec Next.js 16 (App Router), React 19, TypeScript strict et Tailwind CSS 4. Pages rendues côté serveur, formulaire de devis sécurisé (Zod, jetons HMAC, rate limiting Upstash, envoi Resend), SEO local, mentions légales et RGPD, déploiement Netlify.",
+    mediaUrl: "/projects/ha-nettoyage-home.webp",
+    mediaType: 'image',
+    technologies: [
+      { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+      { name: 'TailwindCSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+      { name: 'Netlify', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg' },
+    ],
+    demoLink: 'https://ha-service-nettoyage.netlify.app/',
+    challenges: [
+      {
+        title: "Des devis par email, sans spam ni faux succès",
+        description: "Acheminer les demandes de devis vers la boîte mail du client sans base de données, bloquer robots et abus, et ne jamais afficher de confirmation si l'envoi a échoué."
+      },
+      {
+        title: "Une entreprise réelle : conformité et confiance",
+        description: "Publier un site légalement conforme (mentions légales, RGPD, crédits photo) et accessible, sans avis, chiffres ni promesses inventés."
+      }
+    ],
+    solutions: [
+      {
+        title: "Défense en profondeur côté serveur",
+        description: "Validation Zod partagée client/serveur, jeton antispam signé (HMAC), honeypot, limiteur distribué Upstash (IP, email, global), envoi Resend idempotent, reçu signé pour la page de confirmation et CSP à nonce."
+      },
+      {
+        title: "Rigueur légale, accessibilité et tests",
+        description: "Mentions légales issues du registre officiel, politique de confidentialité et registre des traitements, navigation clavier vérifiée avec axe-core et 58 tests automatisés (serveur et interface)."
+      }
+    ],
+    additionalMedia: [
+      {
+        url: "/projects/ha-nettoyage-mobile.webp",
+        type: 'image',
+        caption: "Version mobile : menu, barre d'appel et devis toujours accessibles"
+      },
+      {
+        url: "/projects/ha-nettoyage-services.webp",
+        type: 'image',
+        caption: "Page « Nos services » : trois univers de prestations détaillés"
+      },
+      {
+        url: "/projects/ha-nettoyage-contact.webp",
+        type: 'image',
+        caption: "Formulaire de demande de devis validé côté client et serveur"
       }
     ]
   },
@@ -324,10 +381,10 @@ export const experiencesData: Experience[] = [
 export const projectsDataEn: Project[] = [
   {
     id: 1,
-    title: "Project 1: Portfolio & PWA",
+    title: "Portfolio & PWA",
     category: 'web',
     statusBadge: "Live • PWA",
-    metrics: ['92 Automated Tests', 'Serverless Backend', 'Core Web Vitals 99+'],
+    metrics: ['93 Automated Tests', 'Serverless Backend', 'Core Web Vitals 99+'],
     description: "Development of a modern, blazing-fast, and secure web portfolio built with React 19, TypeScript, and Tailwind CSS. Features a serverless Node.js backend with IP rate limiting, anti-bot honeypot, micro-animations, dynamic theme, and full PWA support.",
     mediaUrl: "/projects/portfolio-preview.svg",
     mediaType: 'image',
@@ -374,7 +431,7 @@ export const projectsDataEn: Project[] = [
   },
   {
     id: 2,
-    title: "Project 2: E-Commerce Platform",
+    title: "E-Commerce Platform",
     category: 'web',
     statusBadge: "MERN Architecture",
     metrics: ['Secure JWT Auth', 'Real-Time Cart', 'Modular REST API'],
@@ -424,7 +481,7 @@ export const projectsDataEn: Project[] = [
   },
   {
     id: 3,
-    title: "Project 3: Task Management REST API",
+    title: "Task Management REST API",
     category: 'api',
     statusBadge: "Micro-Services & Docker",
     metrics: ['OpenAPI Documentation', 'PostgreSQL ORM', 'Docker Containerized'],
@@ -474,7 +531,7 @@ export const projectsDataEn: Project[] = [
   },
   {
     id: 4,
-    title: "Project 4: 3D Mobile Game",
+    title: "3D Mobile Game",
     category: 'mobile',
     statusBadge: "Real-Time 3D • 60 FPS",
     metrics: ['Mobile Shaders', 'C# Object Pooling', 'Responsive Touch Input'],
@@ -518,6 +575,60 @@ export const projectsDataEn: Project[] = [
         url: "/projects/unity-preview.svg",
         type: 'image',
         caption: "Blender 3D modeling and custom Unity mobile shaders"
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "HA Service Nettoyage Business Website",
+    category: 'web',
+    statusBadge: "Real Client • Live",
+    metrics: ['58 Automated Tests', 'Secure Anti-Spam Form', 'Responsive 320 → 1920 px'],
+    description: "Business website built for a cleaning company based in Corbeil-Essonnes, France, with Next.js 16 (App Router), React 19, strict TypeScript and Tailwind CSS 4. Server-rendered pages, secure quote request form (Zod, HMAC tokens, Upstash rate limiting, Resend delivery), local SEO, legal notices and GDPR compliance, deployed on Netlify.",
+    mediaUrl: "/projects/ha-nettoyage-home.webp",
+    mediaType: 'image',
+    technologies: [
+      { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+      { name: 'TailwindCSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
+      { name: 'Netlify', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg' },
+    ],
+    demoLink: 'https://ha-service-nettoyage.netlify.app/',
+    challenges: [
+      {
+        title: "Email Quotes Without Spam or False Success",
+        description: "Routing quote requests to the client's inbox without a database, blocking bots and abuse, and never showing a confirmation when delivery has failed."
+      },
+      {
+        title: "A Real Business: Compliance and Trust",
+        description: "Shipping a legally compliant (legal notices, GDPR, photo credits) and accessible website, with no invented reviews, figures or promises."
+      }
+    ],
+    solutions: [
+      {
+        title: "Server-Side Defense in Depth",
+        description: "Zod validation shared between client and server, signed anti-spam token (HMAC), honeypot, distributed Upstash rate limiter (IP, email, global), idempotent Resend delivery, signed receipt for the confirmation page and nonce-based CSP."
+      },
+      {
+        title: "Legal Rigor, Accessibility and Testing",
+        description: "Legal notices based on the official business registry, privacy policy and processing register, keyboard navigation checked with axe-core, and 58 automated tests (server and UI)."
+      }
+    ],
+    additionalMedia: [
+      {
+        url: "/projects/ha-nettoyage-mobile.webp",
+        type: 'image',
+        caption: "Mobile version: menu, call bar and quote button always within reach"
+      },
+      {
+        url: "/projects/ha-nettoyage-services.webp",
+        type: 'image',
+        caption: "\"Our services\" page: three detailed service areas"
+      },
+      {
+        url: "/projects/ha-nettoyage-contact.webp",
+        type: 'image',
+        caption: "Quote request form validated on both client and server"
       }
     ]
   },
@@ -638,8 +749,18 @@ export const experiencesDataEn: Experience[] = [
   }
 ];
 
+// Le projet le plus récent (id le plus élevé) est toujours mis en valeur en premier.
+const orderProjects = (projects: Project[], label: string): Project[] =>
+  [...projects]
+    .sort((a, b) => b.id - a.id)
+    .map((project, index) => ({ ...project, title: `${label} ${index + 1}: ${project.title}` }));
+
+// Calculés une seule fois : des références stables évitent des rendus inutiles.
+const orderedProjectsFr = orderProjects(projectsData, 'Projet');
+const orderedProjectsEn = orderProjects(projectsDataEn, 'Project');
+
 export const getProjectsData = (language: 'fr' | 'en' = 'fr'): Project[] =>
-  language === 'en' ? projectsDataEn : projectsData;
+  language === 'en' ? orderedProjectsEn : orderedProjectsFr;
 
 export const getExperiencesData = (language: 'fr' | 'en' = 'fr'): Experience[] =>
   language === 'en' ? experiencesDataEn : experiencesData;

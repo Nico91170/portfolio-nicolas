@@ -26,6 +26,7 @@ Nicolas Pires De Jesus est un développeur web et logiciel passionné, spéciali
 
 ## Projets Principaux
 - **Portfolio Web Interactif** : Portfolio avec thème sombre/clair, fond dynamique animé, API serverless sécurisée et respect des normes RGPD.
+- **Site vitrine HA Service Nettoyage** (client réel, en ligne : https://ha-service-nettoyage.netlify.app/) : Site Next.js 16, React 19, TypeScript et Tailwind CSS pour une entreprise de nettoyage en Essonne, avec formulaire de devis sécurisé (Zod, jetons HMAC, rate limiting Upstash, Resend), SEO local, conformité RGPD et 58 tests automatisés.
 - **Plateforme E-commerce** : Application web complète avec React, Node.js, Express et MongoDB incluant panier, gestion des commandes et authentification.
 
 ## Contact

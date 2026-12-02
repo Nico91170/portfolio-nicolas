@@ -52,7 +52,7 @@ test("clicking code/demo links doesn't trigger card's onClick", () => {
   const onClick = vi.fn();
   render(<ProjectCard {...baseProps} onClick={onClick} codeLink="https://code" demoLink="https://demo" />);
   const codeLink = screen.getByRole('link', { name: /Code/i });
-  const demoLink = screen.getByRole('link', { name: /Démo/i });
+  const demoLink = screen.getByRole('link', { name: /Voir le site/i });
 
   fireEvent.click(codeLink);
   fireEvent.click(demoLink);
