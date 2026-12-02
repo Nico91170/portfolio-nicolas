@@ -54,6 +54,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Video and audio: let the browser stream them directly (Range requests, 206 responses).
+  // Serving a cached full response to a Range request breaks playback in Safari.
+  if (request.headers.has('range') || request.destination === 'video' || request.destination === 'audio') {
+    return;
+  }
+
   // Navigation requests: network-first with cache fallback
   if (request.mode === 'navigate') {
     event.respondWith(

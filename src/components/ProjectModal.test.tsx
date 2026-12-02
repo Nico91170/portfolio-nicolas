@@ -101,3 +101,25 @@ test('carousel navigates media (next/prev) and shows captions', () => {
   expect(imgBack).toBeTruthy();
   expect(imgBack?.src).toContain('/extra1.jpg');
 });
+
+const demoVideo = { src: '/demo.mp4', poster: '/poster.webp', duration: '1 min' };
+
+test('shows the "Test Démo" button when the project has a demo video, and calls onPlayDemo', () => {
+  const onPlayDemo = vi.fn();
+  render(<ProjectModal isOpen={true} onClose={vi.fn()} onPlayDemo={onPlayDemo} project={{ ...sampleProject, demoVideo }} />);
+
+  fireEvent.click(screen.getByRole('button', { name: /Test Démo/ }));
+  expect(onPlayDemo).toHaveBeenCalledTimes(1);
+  expect(screen.getByText('Vidéo capturée en jeu')).toBeTruthy();
+  // Le lien vers le site en ligne reste affiché à côté
+  expect(screen.getByRole('link', { name: /Voir le site en ligne/i })).toBeTruthy();
+});
+
+test('hides the demo button without a demo video or without a handler', () => {
+  const { unmount } = render(<ProjectModal isOpen={true} onClose={vi.fn()} onPlayDemo={vi.fn()} project={sampleProject} />);
+  expect(screen.queryByRole('button', { name: /Test Démo/ })).toBeNull();
+  unmount();
+
+  render(<ProjectModal isOpen={true} onClose={vi.fn()} project={{ ...sampleProject, demoVideo }} />);
+  expect(screen.queryByRole('button', { name: /Test Démo/ })).toBeNull();
+});

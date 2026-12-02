@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import LiveSiteButton from './LiveSiteButton';
+import DemoButton from './DemoButton';
+import type { DemoVideo } from '../types/portfolio';
 
 interface ProjectCardProps {
   title: string;
@@ -10,10 +12,12 @@ interface ProjectCardProps {
   technologies: { name: string; icon: string }[];
   codeLink?: string;
   demoLink?: string;
+  demoVideo?: DemoVideo;
   statusBadge?: string;
   metrics?: string[];
   category?: string;
   onClick: () => void; // Pour ouvrir le carrousel/modale
+  onDemoClick?: () => void; // Pour ouvrir la vidéo de démo
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -24,9 +28,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   technologies,
   codeLink,
   demoLink,
+  demoVideo,
   statusBadge,
   metrics,
   onClick,
+  onDemoClick,
 }) => {
   const { language } = useLanguage();
   const isEn = language === 'en';
@@ -151,6 +157,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </a>
           ) : (
             <span className="text-xs text-[#b2bec3]/60 italic">{isEn ? 'Source code on request' : 'Code source sur demande'}</span>
+          )}
+          {demoVideo && onDemoClick && (
+            <DemoButton
+              label={isEn ? 'Watch Demo' : 'Test Démo'}
+              duration={demoVideo.duration}
+              onClick={(e) => {
+                e.stopPropagation();
+                onDemoClick();
+              }}
+            />
           )}
           {demoLink && demoLink !== '#' && (
             <LiveSiteButton

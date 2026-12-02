@@ -7,12 +7,14 @@ interface ProjectsSectionProps {
   sectionRef?: (el: HTMLElement | null) => void;
   projects: Project[];
   onProjectClick: (project: Project) => void;
+  onDemoClick?: (project: Project) => void;
 }
 
 const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   sectionRef,
   projects,
   onProjectClick,
+  onDemoClick,
 }) => {
   const { t, language } = useLanguage();
   const isEn = language === 'en';
@@ -87,6 +89,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <ProjectCard
                 {...project}
                 onClick={() => onProjectClick(project)}
+                onDemoClick={onDemoClick ? () => onDemoClick(project) : undefined}
               />
             </div>
           ))}

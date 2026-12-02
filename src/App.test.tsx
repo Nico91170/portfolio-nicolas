@@ -1,7 +1,7 @@
 import './setupTests';
 import React from 'react';
 import { test, expect } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
 
 test('renders site title', () => {
@@ -66,6 +66,29 @@ test('opens and closes project modal from project card', async () => {
   await waitFor(() => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+});
+
+test('opens the game demo video from its card, then from its project modal on top of it', async () => {
+  render(<App />);
+
+  // Depuis la carte : la vidéo s'ouvre directement, sans la fiche projet.
+  // Délai large : la modale vidéo est chargée à la demande, plus lentement quand toute la suite tourne en parallèle.
+  fireEvent.click(screen.getByRole('button', { name: /Test Démo/ }));
+  const videoDialog = await screen.findByRole('dialog', { name: /Vidéo de démo/ }, { timeout: 8000 });
+  expect(videoDialog.querySelector('video')?.getAttribute('src')).toBe('/projects/godot-run-gun-demo.mp4');
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Fermer la vidéo' }));
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  // Depuis la fiche du jeu : la vidéo s'ouvre par-dessus, la fiche reste ouverte dessous
+  fireEvent.click(screen.getByRole('heading', { level: 3, name: /Jeu Run & Gun/ }));
+  const projectDialog = screen.getByRole('dialog');
+  fireEvent.click(within(projectDialog).getByRole('button', { name: /Test Démo/ }));
+  expect(await screen.findByRole('dialog', { name: /Vidéo de démo/ }, { timeout: 8000 })).toBeTruthy();
+  expect(screen.getAllByRole('dialog')).toHaveLength(2);
 });
 
 test('opens and closes certification modal from certification card', async () => {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { ctaPillClasses, ctaShineClasses } from './ctaStyles';
 
 interface LiveSiteButtonProps {
   href: string;
@@ -19,13 +20,10 @@ const LiveSiteButton: React.FC<LiveSiteButtonProps> = ({ href, label, newTabLabe
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className={`group/live relative inline-flex items-center overflow-hidden rounded-full bg-gradient-to-r from-[#e84393] via-[#fd79a8] to-[#e84393] bg-[length:200%_100%] bg-left hover:bg-right font-bold text-white shadow-lg shadow-[#e84393]/40 hover:shadow-xl hover:shadow-[#e84393]/60 hover:-translate-y-0.5 transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#2d3436] ${sizeClasses}`}
+      className={`group/live ${ctaPillClasses} ${sizeClasses}`}
     >
       {/* Reflet qui traverse le bouton au survol */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-[left] duration-700 ease-out group-hover/live:left-[120%] motion-reduce:hidden"
-      />
+      <span aria-hidden="true" className={`${ctaShineClasses} group-hover/live:left-[120%]`} />
       {/* Pastille « en ligne » */}
       <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
         <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 motion-safe:animate-ping" />

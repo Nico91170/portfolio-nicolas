@@ -93,3 +93,36 @@ test('shows English labels', () => {
   expect(screen.getByText('Source code on request')).toBeTruthy();
   expect(screen.getByRole('link', { name: /Visit site/ })).toBeTruthy();
 });
+
+const demoVideo = { src: '/demo.mp4', poster: '/poster.webp', duration: '1 min' };
+
+test('shows the "Test Démo" button with its duration; clicking it opens the demo, not the card', () => {
+  const onClick = vi.fn();
+  const onDemoClick = vi.fn();
+  render(<ProjectCard {...baseProps} onClick={onClick} demoVideo={demoVideo} onDemoClick={onDemoClick} />);
+
+  const demoButton = screen.getByRole('button', { name: /Test Démo/ });
+  expect(demoButton.textContent).toContain('1 min');
+  fireEvent.click(demoButton);
+
+  expect(onDemoClick).toHaveBeenCalledTimes(1);
+  expect(onClick).not.toHaveBeenCalled();
+});
+
+test('hides the demo button without a demo video or without a handler', () => {
+  const { unmount } = render(<ProjectCard {...baseProps} onDemoClick={vi.fn()} />);
+  expect(screen.queryByRole('button', { name: /Test Démo/ })).toBeNull();
+  unmount();
+
+  render(<ProjectCard {...baseProps} demoVideo={demoVideo} />);
+  expect(screen.queryByRole('button', { name: /Test Démo/ })).toBeNull();
+});
+
+test('labels the demo button in English', () => {
+  render(
+    <LanguageProvider initialLang="en">
+      <ProjectCard {...baseProps} demoVideo={demoVideo} onDemoClick={vi.fn()} />
+    </LanguageProvider>
+  );
+  expect(screen.getByRole('button', { name: /Watch Demo/ })).toBeTruthy();
+});

@@ -31,12 +31,14 @@ test('renders all project categories and filters projects on click', () => {
   fireEvent.click(screen.getByRole('tab', { name: /Web Full-Stack/i }));
   expect(screen.getByText(/Site vitrine HA Service Nettoyage/i)).toBeTruthy();
   expect(screen.queryByText(/Jeu mobile Unity/i)).toBeNull();
+  expect(screen.queryByText(/Jeu Run & Gun 2.5D/i)).toBeNull();
 
-  // Filtrer par Mobile & Jeux
+  // Filtrer par Mobile & Jeux : les deux jeux (Unity et Godot)
   const mobileTab = screen.getByRole('tab', { name: /Mobile & Jeux/i });
   fireEvent.click(mobileTab);
 
   expect(screen.getByText(/Jeu mobile Unity/i)).toBeTruthy();
+  expect(screen.getByText(/Jeu Run & Gun 2.5D/i)).toBeTruthy();
   expect(screen.queryByText(/Mon Portfolio/i)).toBeNull();
 
   // Revenir à Tous
@@ -54,4 +56,17 @@ test('displays the most recently added project first, numbered "Projet 1"', () =
   expect(projects[0].id).toBe(newestId);
   expect(cardTitles[0].textContent).toBe(projects[0].title);
   expect(cardTitles[0].textContent).toMatch(/^Projet 1: /);
+});
+
+test('the game card "Test Démo" button sends the game project to onDemoClick', () => {
+  const onProjectClick = vi.fn();
+  const onDemoClick = vi.fn();
+  render(<ProjectsSection projects={projects} onProjectClick={onProjectClick} onDemoClick={onDemoClick} />);
+
+  const demoButtons = screen.getAllByRole('button', { name: /Test Démo/ });
+  expect(demoButtons).toHaveLength(projects.filter((p) => p.demoVideo).length);
+  fireEvent.click(demoButtons[0]);
+
+  expect(onDemoClick).toHaveBeenCalledWith(expect.objectContaining({ title: expect.stringMatching(/Jeu Run & Gun 2.5D/) }));
+  expect(onProjectClick).not.toHaveBeenCalled();
 });

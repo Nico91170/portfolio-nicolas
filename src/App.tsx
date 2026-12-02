@@ -8,6 +8,7 @@ import BackToTop from './components/BackToTop';
 
 // Lazy loading des modales pour alléger drastiquement le bundle initial
 const ProjectModal = React.lazy(() => import('./components/ProjectModal'));
+const DemoVideoModal = React.lazy(() => import('./components/DemoVideoModal'));
 const CertificationModal = React.lazy(() => import('./components/CertificationModal'));
 const LegalModal = React.lazy(() => import('./components/LegalModal'));
 const CommandPalette = React.lazy(() => import('./components/CommandPalette'));
@@ -51,6 +52,10 @@ function AppContent() {
   const formLoadedAtRef = useRef<number>(Date.now());
   const [theme, setTheme] = useState('dark');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [demoProject, setDemoProject] = useState<Project | null>(null);
+  const localizedDemoProject = demoProject
+    ? localizedProjects.find((p) => p.id === demoProject.id) || demoProject
+    : null;
   const [selectedCertification, setSelectedCertification] = useState<Certification | null>(null);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<'legal' | 'privacy'>('legal');
@@ -363,15 +368,29 @@ function AppContent() {
           sectionRef={addToRefs}
           projects={localizedProjects}
           onProjectClick={(project) => setSelectedProject(project)}
+          onDemoClick={(project) => setDemoProject(project)}
         />
 
         <Suspense fallback={null}>
           <ProjectModal
             isOpen={selectedProject !== null}
             onClose={() => setSelectedProject(null)}
+            onPlayDemo={() => setDemoProject(selectedProject)}
             project={selectedProject ? localizedProjects.find((p) => p.id === selectedProject.id) || selectedProject : localizedProjects[0]}
           />
         </Suspense>
+
+        {/* Monté seulement à l'ouverture : la vidéo s'arrête et se réinitialise à la fermeture */}
+        {localizedDemoProject?.demoVideo && (
+          <Suspense fallback={null}>
+            <DemoVideoModal
+              isOpen
+              onClose={() => setDemoProject(null)}
+              title={localizedDemoProject.title}
+              video={localizedDemoProject.demoVideo}
+            />
+          </Suspense>
+        )}
 
         <div className="section-divider" ref={addDividerToRefs}></div>
 

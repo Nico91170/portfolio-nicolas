@@ -14,6 +14,15 @@ export interface ChallengeSolution {
   description: string;
 }
 
+export interface DemoVideo {
+  /** Vidéo MP4 (H.264) servie depuis public/. */
+  src: string;
+  /** Image affichée avant la lecture. */
+  poster?: string;
+  /** Durée affichée sur le bouton, ex. « 1 min ». */
+  duration?: string;
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -23,6 +32,8 @@ export interface Project {
   technologies: Technology[];
   codeLink?: string;
   demoLink?: string;
+  /** Vidéo de démo ouverte par le bouton « Test Démo ». */
+  demoVideo?: DemoVideo;
   additionalMedia?: AdditionalMedia[];
   challenges?: ChallengeSolution[];
   solutions?: ChallengeSolution[];

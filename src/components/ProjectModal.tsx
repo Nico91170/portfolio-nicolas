@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import Modal from 'react-modal';
 import { useLanguage } from '../context/LanguageContext';
 import LiveSiteButton from './LiveSiteButton';
+import DemoButton from './DemoButton';
+import type { DemoVideo } from '../types/portfolio';
 
 interface ProjectModalProps {
     isOpen: boolean;
     onClose: () => void;
+    /** Ouvre la vidéo de démo par-dessus la fiche. */
+    onPlayDemo?: () => void;
     project: {
         title: string;
         description: string;
@@ -14,13 +18,14 @@ interface ProjectModalProps {
         technologies: { name: string; icon: string }[];
         codeLink?: string;
         demoLink?: string;
+        demoVideo?: DemoVideo;
         additionalMedia?: { url: string; type: 'image' | 'video'; caption?: string }[];
         challenges?: { title: string; description: string }[];
         solutions?: { title: string; description: string }[];
     };
 }
 
-const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project }) => {
+const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onPlayDemo, project }) => {
     const { language } = useLanguage();
     const isEn = language === 'en';
     const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
@@ -31,6 +36,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project })
     ];
 
     const hasDemo = Boolean(project.demoLink && project.demoLink !== '#');
+    const hasDemoVideo = Boolean(project.demoVideo && onPlayDemo);
     const demoHost = (() => {
         if (!hasDemo) return null;
         try {
@@ -114,17 +120,32 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, project })
                         )}
                     </div>
 
-                    {/* Lien vers le site en ligne, visible dès l'ouverture */}
-                    {hasDemo && (
+                    {/* Démo vidéo et lien vers le site en ligne, visibles dès l'ouverture */}
+                    {(hasDemo || hasDemoVideo) && (
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 -mt-2 mb-8">
-                            <LiveSiteButton
-                                href={project.demoLink as string}
-                                size="lg"
-                                label={isEn ? 'Visit the live site' : 'Voir le site en ligne'}
-                                newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
-                            />
-                            {demoHost && (
-                                <span className="text-sm text-[#b2bec3] font-mono">{demoHost}</span>
+                            {hasDemoVideo && (
+                                <>
+                                    <DemoButton
+                                        size="lg"
+                                        label={isEn ? 'Watch Demo' : 'Test Démo'}
+                                        duration={project.demoVideo?.duration}
+                                        onClick={() => onPlayDemo?.()}
+                                    />
+                                    <span className="text-sm text-[#b2bec3]">{isEn ? 'In-game footage' : 'Vidéo capturée en jeu'}</span>
+                                </>
+                            )}
+                            {hasDemo && (
+                                <>
+                                    <LiveSiteButton
+                                        href={project.demoLink as string}
+                                        size="lg"
+                                        label={isEn ? 'Visit the live site' : 'Voir le site en ligne'}
+                                        newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
+                                    />
+                                    {demoHost && (
+                                        <span className="text-sm text-[#b2bec3] font-mono">{demoHost}</span>
+                                    )}
+                                </>
                             )}
                         </div>
                     )}
