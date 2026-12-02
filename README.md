@@ -62,7 +62,7 @@ portfolio-nicolas/
 - **API Serverless** : Node.js Vercel Function (`/api/contact.ts`, `/api/health.ts`)
 - **Services d'envoi** : Resend (API v1, Recommandé) / Formspree / Webhook Discord
 - **Sécurité** : Rate limiting IP in-memory, honeypot anti-bot, time-trap defense, assainissement anti-XSS, CORS strict, headers anti-cache
-- **Tests** : Vitest & Testing Library (93 tests unitaires, d'intégration et de sécurité)
+- **Tests** : Vitest & Testing Library (112 tests unitaires, d'intégration et de sécurité)
 - **Déploiement** : Vercel (avec CI/CD et headers de sécurité HTTP stricts)
 - **Internationalisation & Accessibilité** : Support bilingue FR/EN instantané, respect WCAG / a11y, navigation au clavier et Command Palette (`Ctrl+K`)
 
@@ -72,7 +72,7 @@ portfolio-nicolas/
 
 - `npm run dev` : Lance le serveur de développement local (`localhost:5173`)
 - `npm run build` : Build de production ultra-optimisé avec code splitting (`dist/`)
-- `npm run test` : Lance la suite complète de 93 tests Vitest
+- `npm run test` : Lance la suite complète de 112 tests Vitest
 - `npm run test:watch` : Lance les tests en mode interactif
 - `npm run test:coverage` : Génère le rapport de couverture de code
 - `npm run preview` : Prévisualisation locale du bundle de production

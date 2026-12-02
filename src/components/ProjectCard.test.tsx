@@ -2,6 +2,7 @@ import React from 'react';
 import { test, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ProjectCard from './ProjectCard';
+import { LanguageProvider } from '../context/LanguageContext';
 
 const baseProps = {
   title: 'Test Project',
@@ -58,4 +59,37 @@ test("clicking code/demo links doesn't trigger card's onClick", () => {
   fireEvent.click(demoLink);
 
   expect(onClick).not.toHaveBeenCalled();
+});
+
+// Rectangle fictif : jsdom ne calcule pas la mise en page
+const mockRect = (el: Element) =>
+  vi.spyOn(el, 'getBoundingClientRect').mockReturnValue({
+    left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100, x: 0, y: 0, toJSON: () => ({}),
+  } as DOMRect);
+
+test('tilts on mouse move, shows the cursor spotlight and resets on mouse leave', () => {
+  const { container } = render(<ProjectCard {...baseProps} />);
+  const card = container.querySelector('.glass-effect') as HTMLElement;
+  mockRect(card);
+
+  fireEvent.mouseEnter(card);
+  fireEvent.mouseMove(card, { clientX: 150, clientY: 25 });
+  expect(card.style.transform).toContain('rotateX(3deg)');
+  expect(card.style.transform).toContain('rotateY(3deg)');
+  expect(container.querySelector('[style*="radial-gradient"]')).toBeTruthy();
+
+  fireEvent.mouseLeave(card);
+  expect(card.style.transform).toContain('rotateX(0deg)');
+  expect(container.querySelector('[style*="radial-gradient"]')).toBeNull();
+});
+
+test('shows English labels', () => {
+  render(
+    <LanguageProvider initialLang="en">
+      <ProjectCard {...baseProps} demoLink="https://demo" />
+    </LanguageProvider>
+  );
+  expect(screen.getByText('View Details')).toBeTruthy();
+  expect(screen.getByText('Source code on request')).toBeTruthy();
+  expect(screen.getByRole('link', { name: /Visit site/ })).toBeTruthy();
 });

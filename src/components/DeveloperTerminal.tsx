@@ -51,6 +51,8 @@ const DeveloperTerminal: React.FC<DeveloperTerminalProps> = ({
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Compteur ajouté à l'identifiant : deux commandes dans la même milliseconde gardent des clés uniques
+  const lineCounterRef = useRef(0);
 
   // Re-initialize welcome banner if language changes while empty or initial
   useEffect(() => {
@@ -86,7 +88,7 @@ const DeveloperTerminal: React.FC<DeveloperTerminalProps> = ({
     setCommandHistory((prev) => [...prev, trimmed]);
     setHistoryIndex(-1);
 
-    const cmdId = Date.now().toString();
+    const cmdId = `${Date.now()}-${lineCounterRef.current++}`;
     const newLines: OutputLine[] = [
       { id: `cmd-${cmdId}`, type: 'command', text: `nicolas@portfolio:~$ ${trimmed}` },
     ];
