@@ -30,6 +30,8 @@ test('renders all project categories and filters projects on click', () => {
   // Le site vitrine client apparaît dans le filtre Web Full-Stack
   fireEvent.click(screen.getByRole('tab', { name: /Web Full-Stack/i }));
   expect(screen.getByText(/Site vitrine HA Service Nettoyage/i)).toBeTruthy();
+  // Le lanceur de jeux Hub (React + Node/Electron) aussi
+  expect(screen.getByText(/Hub, lanceur de jeux/i)).toBeTruthy();
   expect(screen.queryByText(/Jeu mobile Unity/i)).toBeNull();
   expect(screen.queryByText(/Jeu Run & Gun 2.5D/i)).toBeNull();
 

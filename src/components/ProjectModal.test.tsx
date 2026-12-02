@@ -52,6 +52,20 @@ test('renders modal content when open', () => {
   expect(screen.getByText(/^Solutions$/)).toBeTruthy();
 });
 
+test('uses the project link label and shows its host when the link is a download', () => {
+  render(
+    <ProjectModal
+      isOpen={true}
+      onClose={vi.fn()}
+      project={{ ...sampleProject, demoLink: 'https://github.com/owner/app-releases/releases/latest', demoLinkLabel: 'Télécharger (Windows)' }}
+    />
+  );
+  const link = screen.getByRole('link', { name: /Télécharger \(Windows\)/ }) as HTMLAnchorElement;
+  expect(link.getAttribute('href')).toBe('https://github.com/owner/app-releases/releases/latest');
+  expect(screen.queryByRole('link', { name: /Voir le site en ligne/ })).toBeNull();
+  expect(screen.getByText('github.com')).toBeTruthy();
+});
+
 test('close button triggers onClose', () => {
   const onClose = vi.fn();
   render(<ProjectModal isOpen={true} onClose={onClose} project={sampleProject} />);

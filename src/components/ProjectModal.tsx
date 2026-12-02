@@ -18,6 +18,7 @@ interface ProjectModalProps {
         technologies: { name: string; icon: string }[];
         codeLink?: string;
         demoLink?: string;
+        demoLinkLabel?: string;
         demoVideo?: DemoVideo;
         additionalMedia?: { url: string; type: 'image' | 'video'; caption?: string }[];
         challenges?: { title: string; description: string }[];
@@ -120,7 +121,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onPlayDemo
                         )}
                     </div>
 
-                    {/* Démo vidéo et lien vers le site en ligne, visibles dès l'ouverture */}
+                    {/* Démo vidéo et lien (site en ligne ou téléchargement), visibles dès l'ouverture */}
                     {(hasDemo || hasDemoVideo) && (
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 -mt-2 mb-8">
                             {hasDemoVideo && (
@@ -139,7 +140,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ isOpen, onClose, onPlayDemo
                                     <LiveSiteButton
                                         href={project.demoLink as string}
                                         size="lg"
-                                        label={isEn ? 'Visit the live site' : 'Voir le site en ligne'}
+                                        label={project.demoLinkLabel ?? (isEn ? 'Visit the live site' : 'Voir le site en ligne')}
                                         newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
                                     />
                                     {demoHost && (

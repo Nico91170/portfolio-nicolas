@@ -321,6 +321,67 @@ export const projectsData: Project[] = [
       }
     ]
   },
+  {
+    id: 7,
+    title: "Hub, lanceur de jeux façon console (Electron)",
+    category: 'web',
+    statusBadge: "Application de bureau • v0.3.0 publiée",
+    metrics: ['4 boutiques détectées automatiquement', 'Navigation 100 % manette', 'Mises à jour automatiques via GitHub'],
+    description: "Application de bureau Windows qui réunit tous mes jeux Steam, Epic Games, GOG et Xbox dans une interface façon console : carrousel 3D de jaquettes, fiches de jeu, temps de jeu mesuré et tirage « Je joue à quoi ce soir ? ». Développée avec Electron, React 19 et TypeScript strict, elle se pilote au clavier, à la souris ou entièrement à la manette, peut démarrer en plein écran avec Windows (mode console pour la télé) et se met à jour toute seule via GitHub Releases.",
+    mediaUrl: "/projects/hub-launcher-carousel.webp",
+    mediaType: 'image',
+    technologies: [
+      { name: 'Electron', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg' },
+      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+      { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+    ],
+    // Le code est privé : seul l'installateur est publié sur un dépôt GitHub public.
+    demoLink: 'https://github.com/Nico91170/hub-releases/releases/latest',
+    demoLinkLabel: "Télécharger (Windows)",
+    challenges: [
+      {
+        title: "Quatre boutiques, aucune API commune",
+        description: "Chaque boutique range ses jeux à sa façon (fichiers VDF de Steam, manifestes Epic, registre Windows pour GOG, paquets Xbox protégés) sans API locale officielle, et il faut aussi retrouver jaquettes, fonds et temps de jeu."
+      },
+      {
+        title: "Une vraie expérience console sur PC",
+        description: "Tout faire depuis le canapé à la manette, fiches et paramètres compris, mesurer le temps de jeu même hors Steam et livrer les nouvelles versions sans réinstallation, dans une application Electron sécurisée."
+      }
+    ],
+    solutions: [
+      {
+        title: "Un scanner par boutique, lancés en parallèle",
+        description: "Parseur VDF maison pour Steam (bibliothèques, manifestes, temps de jeu), manifestes et cache catalogue pour Epic, registre lu via PowerShell pour GOG, appxmanifest pour Xbox. Les images viennent des caches locaux ou des catalogues publics (Steam, GOG, Microsoft Store), sinon une jaquette est générée ; un scanner en échec n'empêche pas les autres."
+      },
+      {
+        title: "Navigation spatiale, suivi des processus et mises à jour silencieuses",
+        description: "API Gamepad et navigation spatiale entre les éléments, temps de jeu mesuré en surveillant les processus Windows lancés depuis le dossier du jeu, rendu isolé (sandbox, contextIsolation, CSP, pont preload typé) et electron-updater qui installe les nouvelles versions publiées sur GitHub, le code restant privé."
+      }
+    ],
+    additionalMedia: [
+      {
+        url: "/projects/hub-launcher-details.webp",
+        type: 'image',
+        caption: "Fiche de jeu : temps de jeu, dernière partie, sessions et statut"
+      },
+      {
+        url: "/projects/hub-launcher-grid.webp",
+        type: 'image',
+        caption: "Affichage en grille, avec onglets par boutique"
+      },
+      {
+        url: "/projects/hub-launcher-random.webp",
+        type: 'image',
+        caption: "« Je joue à quoi ce soir ? » : tirage parmi les jeux pas encore terminés"
+      },
+      {
+        url: "/projects/hub-launcher-settings.webp",
+        type: 'image',
+        caption: "Mode console : plein écran, démarrage avec Windows, taille de l'interface"
+      }
+    ]
+  },
 ];
 
 export const certificationsData: Certification[] = [
@@ -749,6 +810,67 @@ export const projectsDataEn: Project[] = [
         url: "/projects/godot-run-gun-intro-boss.webp",
         type: 'image',
         caption: "Three-panel boss intro, filmed live inside the level"
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "Hub, Console-Style Game Launcher (Electron)",
+    category: 'web',
+    statusBadge: "Desktop App • v0.3.0 Released",
+    metrics: ['4 Stores Detected Automatically', '100% Gamepad Navigation', 'Automatic Updates via GitHub'],
+    description: "Windows desktop app that brings all my Steam, Epic Games, GOG and Xbox games together in a console-style interface: a 3D cover carousel, game pages, tracked playtime and a “What should I play tonight?” picker. Built with Electron, React 19 and strict TypeScript, it works with keyboard, mouse or entirely with a gamepad, can start full screen with Windows (console mode for the TV) and updates itself through GitHub Releases.",
+    mediaUrl: "/projects/hub-launcher-carousel.webp",
+    mediaType: 'image',
+    technologies: [
+      { name: 'Electron', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg' },
+      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+      { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+      { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+    ],
+    // Le code est privé : seul l'installateur est publié sur un dépôt GitHub public.
+    demoLink: 'https://github.com/Nico91170/hub-releases/releases/latest',
+    demoLinkLabel: "Download (Windows)",
+    challenges: [
+      {
+        title: "Four stores, no common API",
+        description: "Each store keeps its games its own way (Steam VDF files, Epic manifests, the Windows registry for GOG, protected Xbox packages) with no official local API, and covers, backgrounds and playtime must be found too."
+      },
+      {
+        title: "A real console experience on PC",
+        description: "Do everything from the couch with a gamepad, including game pages and settings, track playtime even outside Steam and ship new versions without reinstalling, in a secure Electron app."
+      }
+    ],
+    solutions: [
+      {
+        title: "One scanner per store, run in parallel",
+        description: "Custom VDF parser for Steam (libraries, manifests, playtime), manifests and catalog cache for Epic, registry read through PowerShell for GOG, appxmanifest for Xbox. Images come from local caches or public catalogs (Steam, GOG, Microsoft Store), otherwise a cover is generated; a failing scanner never blocks the others."
+      },
+      {
+        title: "Spatial navigation, process tracking and silent updates",
+        description: "Gamepad API with spatial navigation between elements, playtime measured by watching Windows processes started from the game folder, an isolated renderer (sandbox, contextIsolation, CSP, typed preload bridge) and electron-updater installing new versions published on GitHub while the code stays private."
+      }
+    ],
+    additionalMedia: [
+      {
+        url: "/projects/hub-launcher-details.webp",
+        type: 'image',
+        caption: "Game page: playtime, last played, sessions and status"
+      },
+      {
+        url: "/projects/hub-launcher-grid.webp",
+        type: 'image',
+        caption: "Grid view, with one tab per store"
+      },
+      {
+        url: "/projects/hub-launcher-random.webp",
+        type: 'image',
+        caption: "“What should I play tonight?”: a pick among unfinished games"
+      },
+      {
+        url: "/projects/hub-launcher-settings.webp",
+        type: 'image',
+        caption: "Console mode: full screen, start with Windows, interface size"
       }
     ]
   },

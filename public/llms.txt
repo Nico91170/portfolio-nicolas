@@ -28,6 +28,7 @@ Nicolas Pires De Jesus est un développeur web et logiciel passionné, spéciali
 - **Portfolio Web Interactif** : Portfolio avec thème sombre/clair, fond dynamique animé, API serverless sécurisée et respect des normes RGPD.
 - **Site vitrine HA Service Nettoyage** (client réel, en ligne : https://ha-service-nettoyage.netlify.app/) : Site Next.js 16, React 19, TypeScript et Tailwind CSS pour une entreprise de nettoyage en Essonne, avec formulaire de devis sécurisé (Zod, jetons HMAC, rate limiting Upstash, Resend), SEO local, conformité RGPD et 58 tests automatisés.
 - **Jeu Run & Gun 2.5D façon comics** (en développement, projet solo) : Jeu d'action sous Godot 4.7 en GDScript typé, situé à Miami en 1987 et mis en scène comme un comic book. Scènes 3D redessinées en pixel art par un shader maison, personnages, animations et décors générés par des scripts Python pour Blender, pools d'objets et tests automatisés (235 à 268 images par seconde en combat en 1080p).
+- **Hub, lanceur de jeux façon console** (application de bureau Windows, v0.3.0 publiée : https://github.com/Nico91170/hub-releases/releases/latest) : Application Electron, React 19 et TypeScript qui détecte automatiquement les jeux Steam, Epic Games, GOG et Xbox, mesure le temps de jeu en surveillant les processus Windows, se pilote entièrement à la manette (mode console plein écran) et se met à jour toute seule via GitHub Releases.
 - **Plateforme E-commerce** : Application web complète avec React, Node.js, Express et MongoDB incluant panier, gestion des commandes et authentification.
 
 ## Contact

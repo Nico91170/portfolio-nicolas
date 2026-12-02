@@ -32,6 +32,8 @@ export interface Project {
   technologies: Technology[];
   codeLink?: string;
   demoLink?: string;
+  /** Libellé du bouton de demoLink quand ce n'est pas un site (ex. « Télécharger (Windows) »). */
+  demoLinkLabel?: string;
   /** Vidéo de démo ouverte par le bouton « Test Démo ». */
   demoVideo?: DemoVideo;
   additionalMedia?: AdditionalMedia[];

@@ -94,6 +94,13 @@ test('shows English labels', () => {
   expect(screen.getByRole('link', { name: /Visit site/ })).toBeTruthy();
 });
 
+test('uses the project link label when the link is a download, not a site', () => {
+  render(<ProjectCard {...baseProps} demoLink="https://example.com/releases/latest" demoLinkLabel="Télécharger (Windows)" />);
+  const link = screen.getByRole('link', { name: /Télécharger \(Windows\)/ });
+  expect(link.getAttribute('href')).toBe('https://example.com/releases/latest');
+  expect(screen.queryByRole('link', { name: /Voir le site/ })).toBeNull();
+});
+
 const demoVideo = { src: '/demo.mp4', poster: '/poster.webp', duration: '1 min' };
 
 test('shows the "Test Démo" button with its duration; clicking it opens the demo, not the card', () => {

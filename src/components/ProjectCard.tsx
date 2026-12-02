@@ -12,6 +12,7 @@ interface ProjectCardProps {
   technologies: { name: string; icon: string }[];
   codeLink?: string;
   demoLink?: string;
+  demoLinkLabel?: string;
   demoVideo?: DemoVideo;
   statusBadge?: string;
   metrics?: string[];
@@ -28,6 +29,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   technologies,
   codeLink,
   demoLink,
+  demoLinkLabel,
   demoVideo,
   statusBadge,
   metrics,
@@ -171,7 +173,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           {demoLink && demoLink !== '#' && (
             <LiveSiteButton
               href={demoLink}
-              label={isEn ? 'Visit site' : 'Voir le site'}
+              label={demoLinkLabel ?? (isEn ? 'Visit site' : 'Voir le site')}
               newTabLabel={isEn ? '(opens in a new tab)' : '(nouvel onglet)'}
               onClick={(e) => e.stopPropagation()}
             />
